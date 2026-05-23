@@ -1,0 +1,39 @@
+<div class="notepad-page">
+  <div class="notepad-shell">
+    <header class="notepad-header">
+      <div>
+        <p class="eyebrow">Note Pad</p>
+        <h1>Save your notes</h1>
+        <p class="subtext">Write anything important, then tap Save to keep it in your browser.</p>
+      </div>
+      <%= link_to "Home", root_path, class: "btn btn-secondary" %>
+    </header>
+
+    <section class="notepad-card" data-controller="notepad">
+      <div class="note-input-group">
+        <label class="form-label" for="note-title">Title</label>
+        <input id="note-title" type="text" data-notepad-target="title" class="form-control note-title" placeholder="New note title" />
+      </div>
+
+      <div class="note-input-group">
+        <label class="form-label" for="note-body">Note</label>
+        <textarea id="note-body" data-notepad-target="body" class="form-control note-body" rows="12" placeholder="Write your note here..."></textarea>
+      </div>
+
+      <div class="note-actions">
+        <button type="button" class="btn btn-primary" data-action="click->notepad#save">Save note</button>
+        <button type="button" class="btn btn-secondary" data-action="click->notepad#clear">Clear</button>
+      </div>
+
+      <p class="note-message" data-notepad-target="message"></p>
+
+      <div class="saved-notes">
+        <div class="saved-notes-header">
+          <h2>Saved notes</h2>
+          <p>All notes are saved locally in your browser.</p>
+        </div>
+        <div data-notepad-target="list" class="notes-list"></div>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<% if notice.present? %>
+  <p style="color: green; background: #e0ffe0; padding: 15px; border-radius: 8px;">
+    <%= notice %>
+  </p>
+<% end %>
+
+<div class="container">
+  <div class="post-card">
+    <h1>📖 <%= @post.title %></h1>
+    <p><%= @post.content %></p>
+    <p style="color: #999; font-size: 13px;">
+      Posted on <%= @post.created_at.strftime("%B %d, %Y") %>
+    </p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <%= link_to "✏️ Edit", edit_post_path(@post), class: "btn btn-secondary" %>
+    <%= link_to "⬅️ Back to posts", posts_path, class: "btn btn-primary" %>
+    <%= button_to "🗑️ Delete", @post, method: :delete,
+        data: { turbo_confirm: "Are you sure?" },
+        class: "btn btn-danger" %>
+  </div>
+</div>

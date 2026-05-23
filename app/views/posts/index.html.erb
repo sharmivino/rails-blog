@@ -1,0 +1,23 @@
+<% content_for :title, "Posts" %>
+
+<div class="container">
+  <% if notice.present? %>
+    <p style="color: green"><%= notice %></p>
+  <% end %>
+
+  <h1>📝 My Blog Posts</h1>
+
+  <div id="posts">
+    <% @posts.each do |post| %>
+      <div class="post-card">
+        <h2><%= post.title %></h2>
+        <p><%= post.content %></p>
+        <%= link_to "Read more", post, class: "btn btn-primary" %>
+        <%= link_to "Edit", edit_post_path(post), class: "btn btn-secondary" %>
+        <%= link_to "Delete", post, method: :delete, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+      </div>
+    <% end %>
+  </div>
+
+  <%= link_to "✍️ New Post", new_post_path, class: "btn btn-primary" %>
+</div>
