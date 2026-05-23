@@ -13,7 +13,7 @@
     </p>
   </div>
 
-  <div style="margin-top: 20px;">
+  <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center;">
     <%= link_to "✏️ Edit", edit_post_path(@post), class: "btn btn-secondary" %>
     <%= link_to "⬅️ Back to posts", posts_path, class: "btn btn-primary" %>
     <%= button_to "🗑️ Delete", @post, method: :delete,
